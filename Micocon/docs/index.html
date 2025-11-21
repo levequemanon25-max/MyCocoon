@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Accueil - MiCocoon</title>
+  <link rel="stylesheet" href="style.css"> <!-- relie ton CSS -->
+</head>
+<body>
+
+  <div class="container">
+    <h1>🌸 Bienvenue dans votre cocon familial 🌸</h1>
+
+    <p class="slogan">Organisez, respirez, avancez ensemble</p>
+
+    <p class="italic">Qui utilise l’appli aujourd’hui ?</p>
+
+    <div class="form">
+      <input id="prenom" placeholder="Entrez un prénom">
+      <select id="type">
+        <option value="">Choisissez...</option>
+        <option value="Parent">Parent</option>
+        <option value="Enfant">Enfant</option>
+      </select>
+      <button onclick="ajouter()">+ Ajouter un membre</button>
+    </div>
+
+    <ul id="liste"></ul>
+  </div>
+
+  <nav>
+    <a href="../Rituels/index.html">Rituels</a>
+    <a href="../Budget/index.html">Budget</a>
+    <a href="../Calendrier/index.html">Calendrier</a>
+  </nav>
+
+  <script src="script.js"></script> <!-- relie ton JS -->
+</body>
+</html>
