@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Planificateur familial - MiCocoon</title>
+
+  <!-- FullCalendar CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet" />
+
+  <!-- Ton style personnalisé -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- FullCalendar JS -->
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+  <!-- Ton script personnalisé -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Barre de navigation -->
+  <div class="navbar">
+    <div class="retour">
+      <button onclick="retourAccueil()">← Retour</button>
+    </div>
+    <div class="menu">
+      <select id="navigation" onchange="naviguer()">
+        <option value="">Choisissez une page...</option>
+        <option value="accueil">Accueil</option>
+        <option value="rituels">Rituels</option>
+        <option value="budget">Budget</option>
+      </select>
+    </div>
+  </div>
+
+  <h1>🌸 Planificateur familial</h1>
+  
+  <div class="container">
+    <!-- Colonne gauche -->
+    <div class="col-gauche">
+      <!-- Membres -->
+      <div class="bloc">
+        <h2>👨‍👩‍👧‍👦 Membres de la famille</h2>
+        <label for="nomMembre">Prénom :</label>
+        <input type="text" id="nomMembre" placeholder="Ex : Léo">
+        <label for="couleurMembre">Couleur :</label>
+        <input type="color" id="couleurMembre" value="#b88ca2">
+        <button onclick="ajouterMembre()">Ajouter le membre</button>
+        <ul id="listeMembres"></ul>
+      </div>
+
+      <!-- RDV -->
+      <div class="bloc">
+        <h2>📅 Ajouter un rendez-vous</h2>
+        <label for="rdv">Nom du rendez-vous :</label>
+        <input type="text" id="rdv" placeholder="Ex : MDPH pour Léo">
+        <label for="date">Date :</label>
+        <input type="date" id="date">
+        <label for="heure">Heure :</label>
+        <input type="time" id="heure">
+        <label for="membreSelect">Pour :</label>
+        <select id="membreSelect"></select>
+        <button onclick="ajouterRdv()">Ajouter</button>
+      </div>
+
+      <!-- Pros -->
+      <div class="bloc">
+        <h2>📇 Professionnels de santé</h2>
+        <label for="nomPro">Nom :</label>
+        <input type="text" id="nomPro" placeholder="Ex : Dr Martin">
+        <label for="specialitePro">Spécialité :</label>
+        <input type="text" id="specialitePro" placeholder="Ex : Pédiatre">
+        <label for="telPro">Téléphone :</label>
+        <input type="tel" id="telPro" placeholder="Ex : 06 12 34 56 78">
+        <label for="emailPro">Email :</label>
+        <input type="email" id="emailPro" placeholder="Ex : dr.martin@email.fr">
+        <button onclick="ajouterPro()">Ajouter</button>
+        <ul id="listePros"></ul>
+      </div>
+
+      <!-- Rappels -->
+      <div class="bloc">
+        <h2>🔔 Rappels à prévoir</h2>
+        <label for="rappelSelect">Choisir un rappel :</label>
+        <select id="rappelSelect">
+          <option value="">-- Sélectionner un rappel --</option>
+          <option value="💊 Aller chercher les médicaments à la pharmacie">💊 Aller chercher les médicaments à la pharmacie</option>
+          <option value="📁 Refaire ou vérifier le dossier MDPH">📁 Refaire ou vérifier le dossier MDPH</option>
+          <option value="💬 Demander une nouvelle ordonnance">💬 Demander une nouvelle ordonnance</option>
+          <option value="🧠 Contacter le CMP">🧠 Contacter le CMP</option>
+        </select>
+        <button onclick="ajouterRappelDepuisMenu()">Ajouter ce rappel</button>
+
+        <label for="rappelPerso">Ou écrire un rappel perso :</label>
+        <input type="text" id="rappelPerso" placeholder="Ex : Demander un devis ergothérapeute">
+        <button onclick="ajouterRappelPerso()">Ajouter</button>
+        <ul id="listeRappels"></ul>
+      </div>
+    </div>
+
+    <!-- Colonne droite -->
+    <div class="col-droite">
+      <!-- Calendrier -->
+      <div class="bloc">
+        <h2>🗓️ Calendrier</h2>
+        <div id="calendrier"></div>
+      </div>
+
+      <!-- Citation -->
+      <div class="bloc">
+        <h2>🌞 Citation du jour</h2>
+        <p id="citation">"Chaque petit pas est une victoire." – Anonyme</p>
+      </div>
+
+      <!-- Liens utiles -->
+      <div class="bloc">
+        <h2>🧠 Infos utiles handicap</h2>
+        <ul>
+          <li><a href="https://www.service-public.fr/particuliers/vosdroits/F14202" target="_blank">Dossier MDPH : comment le remplir</a></li>
+          <li><a href="https://www.caf.fr/allocataires/droits-et-demarches/situation-personnelle/handicap" target="_blank">Aides CAF pour enfants en situation de handicap</a></li>
+          <li><a href="https://www.monparcourshandicap.gouv.fr/" target="_blank">Mon Parcours Handicap (site officiel)</a></li>
+        </ul>
+      </div>
+
+      <!-- Handicap invisible -->
+      <div class="bloc">
+        <h2>🧠 Handicap invisible : TDAH, DYS, TSA</h2>
+        <p>Les troubles du neurodéveloppement (TND) comme le <strong>TDAH</strong>, les <strong>troubles DYS</strong> (dyslexie, dyspraxie, etc.) et le <strong>TSA</strong> (autisme) sont reconnus comme des handicaps en France.</p>
+        <ul>
+          <li>📌 Impact quotidien : fatigue, surcharge, incompréhension</li>
+          <li>📁 Droit à un dossier MDPH et à des aménagements</li>
+          <li>💬 Besoin d’écoute, de patience et de reconnaissance</li>
+        </ul>
+        <p>👉 <a href="https://handicap.gouv.fr/sites/handicap/files/2025-09/DP-strategie-nationale-TND-2023-2027.pdf" target="_blank">Stratégie nationale TND 2023–2027</a></p>
+        <p>👉 <a href="https://maisondelautisme.gouv.fr/fiches-pratiques-autisme/autisme-et-tdah/" target="_blank">Autisme et TDAH : quand les troubles coexistent</a></p>
+      </div>
+
+      <!-- RDV du jour -->
+      <div class="bloc">
+        <h2>📌 Rendez-vous du jour</h2>
+        <ul id="listeJour"></ul>
+      </div>
+
+      <!-- Mémo perso -->
+      <div class="postit">
+        <h2>📝 Mémo perso</h2>
+        <textarea placeholder="Carte Vitale, ordonnance, attestation, pensées du jour..."></textarea>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
